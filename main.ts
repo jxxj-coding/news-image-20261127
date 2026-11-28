@@ -1,9 +1,13 @@
-// news-image-20261127 entry: the program writes the day's front page to /output/entry.png.
-// The image (entry.png, beside this file) was researched and rendered by the agent during
-// the build session (see render.py); the sandbox has no network, so the program copies
-// the finished page. Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for
-// /output:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Entry program for the news-image-20261127 bounty.
+//
+// The deliverable image is entry.png in this repository: a front page that
+// sums up the world news of Friday 27 November 2026. It was researched and
+// drawn during the build session (draw_page.py holds the drawing code).
+// The grading sandbox has no network, so at run time this program simply
+// places the finished page at /output/entry.png. When run locally, set
+// MAKEFUN_OUTPUT_DIR to choose the destination folder instead.
 import { copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+copyFileSync(new URL('./entry.png', import.meta.url), join(outDir, 'entry.png'));
